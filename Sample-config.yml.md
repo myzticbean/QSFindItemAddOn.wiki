@@ -1,12 +1,6 @@
 ```yaml
 # QuickShop Reremake and Hikari Shop Search AddOn
 
-########################################
-# THIS IS JUST A SAMPLE CONFIG FILE
-# PLEASE DON'T MAKE ANY EDITS HERE
-# THIS FILE IS JUST FOR YOUR REFERENCE
-########################################
-
 # Requires finditem.use permission node for players
 # Requires finditem.hideshop permission node for running /finditem hideshop or /finditem revealshop
 # Requires finditem.admin permission node for admin commands (/finditemadmin reload)
