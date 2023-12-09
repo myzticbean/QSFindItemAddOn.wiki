@@ -3,7 +3,7 @@
 An unofficial add-on for the QuickShop Reremake and Hikari spigot plugin.
 Adds a `/finditem` command in game for searching through all the shops on the server.
 
-![MC](https://img.shields.io/badge/Minecraft-Java%20Edition:%201.16.5%20--%201.19.3-brightgreen)
+![MC](https://img.shields.io/badge/Minecraft-Java%20Edition:%201.16.5%20--%201.20.1-brightgreen)
 ![Ver](https://img.shields.io/spiget/version/95104?label=Current%20Spigot%20Version)
 
 ## Features
