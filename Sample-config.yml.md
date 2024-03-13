@@ -1,5 +1,11 @@
 ```yaml
-# QuickShop Reremake and Hikari Shop Search AddOn
+# QuickShop Hikari and Reremake Shop Search AddOn
+
+########################################
+# THIS IS JUST A SAMPLE CONFIG FILE
+# PLEASE DON'T MAKE ANY EDITS HERE
+# THIS FILE IS JUST FOR YOUR REFERENCE
+########################################
 
 # Requires finditem.use permission node for players
 # Requires finditem.hideshop permission node for running /finditem hideshop or /finditem revealshop
@@ -43,6 +49,11 @@ find-item-command:
   shop-already-hidden-message: "&cThis shop is already hidden!"
   shop-already-public-message: "&cThis shop is already public!"
   invalid-shop-block-message: "&cThe block you are looking at is not a shop!"
+  # Added this config option to temporarily remove hideshop/revealshop sub-commands (Issue #5)
+  # Set it to 'true' if you want to remove those sub-commands
+  remove-hideshop-revealshop-subcommands: false
+  # If below option is set to 'true', it will remove the 'finditem TO_BUY/TO_SELL *' command
+  disable-search-all-shops: false
 
 
 # Shop sorting methods:
@@ -114,6 +125,9 @@ player-shop-teleportation:
     # Set as '' if you do not want to show any message to player
     # {DELAY} will be automatically replaced with value set in 'tp-delay-in-seconds'
     tp-delay-message: "&6You will be teleported in &c{DELAY} &6seconds..."
+    # Players require 'finditem.shoptp.own' permission to teleport to their own shop.
+    # If no permission, below message will be shown.
+    tp-to-own-shop-no-permission-message: "&cYou cannot teleport to your own shop!"
   nearest-warp-tp-mode:
     # The player will be teleported to the nearest warp as if they ran the warp command
     # Only works with EssentialsX Warps or PlayerWarps (configurable using 'nearest-warp-mode' in this config)
@@ -161,5 +175,5 @@ blacklisted-worlds:
 debug-mode: false
 
 # Do not change the below value
-config-version: 13
+config-version: 14
 ```
