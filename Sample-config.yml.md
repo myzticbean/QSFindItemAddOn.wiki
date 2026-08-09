@@ -1,29 +1,23 @@
-```yaml
-# QuickShop Hikari and Reremake Shop Search AddOn
+This is an annotated walkthrough of `config.yml` (currently `config-version: 22`). It's here for reference, don't paste this whole page over your actual config since your comments and formatting will differ. If you just want to see every field with its default value, open the `config.yml` that ships in the plugin jar.
 
-########################################
-# THIS IS JUST A SAMPLE CONFIG FILE
-# PLEASE DON'T MAKE ANY EDITS HERE
-# THIS FILE IS JUST FOR YOUR REFERENCE
-########################################
+```yaml
+# QuickShop-Hikari Shop Search AddOn
 
 # Requires finditem.use permission node for players
 # Requires finditem.hideshop permission node for running /finditem hideshop or /finditem revealshop
-# Requires finditem.admin permission node for admin commands (/finditemadmin reload)
-# Do '/finditemadmin reload' to reload this config and update your changes
-# Color codes and Hexcodes are supported below
-# For a hexcode such as #55a800Q you can use &#55a800Q below
+# Requires finditem.admin or finditem.reload permission node for '/finditemadmin reload'
+# Do '/finditemadmin reload' to reload this config and apply your changes without restarting
+# Color codes and hexcodes are supported everywhere below
+# For a hexcode such as #55a800 you can use &#55a800 below
 # If you want to keep a field empty, make it as ""
 # DON'T leave it empty without quotes, or bad and soul crushing things might happen!
 
-# Prefix that will be shown in chat for any message from this plugin
+# Prefix shown in chat for any message from this plugin
 plugin-prefix: "&8[&a&lShop Search&8] &r"
 
-
-# Below messages will be prefixed with the above specified prefix
 find-item-command:
-  # Specify a list of command aliases for /finditem
-  # If you don't wish to use aliases, make the field as 'command-alias: []'
+  # Command aliases for /finditem. If you don't want any, set this to 'command-alias: []'
+  # NEEDS A SERVER RESTART IF CHANGED
   command-alias:
     - "searchshop"
     - "shopsearch"
@@ -33,14 +27,14 @@ find-item-command:
   shop-search-loading-message: "&7Searching..."
   no-shop-found-message: "&7No shops found!"
   find-item-command-no-permission-message: "&cNo permission!"
-  # Below are tab-autocompletes for categorizing between buying/selling shops
-  # There cannot be spaces in between
-  # NEEDS A SERVER RESTART IF CHANGED
+  # Tab-autocomplete labels for the buying/selling shop sub-commands.
+  # These describe what the SHOP does (same as QuickShop's own terminology),
+  # not what the searching player wants to do. Rename them here if that's confusing for your players.
+  # No spaces allowed. NEEDS A SERVER RESTART IF CHANGED
   to-buy-autocomplete: "TO_BUY"
   to-sell-autocomplete: "TO_SELL"
-  # Below are tab-autocompletes for hiding and revealing shops from searches
-  # There cannot be spaces in between
-  # NEEDS A SERVER RESTART IF CHANGED
+  # Tab-autocomplete labels for hiding/revealing shops from search.
+  # No spaces allowed. NEEDS A SERVER RESTART IF CHANGED
   hideshop-autocomplete: "hideshop"
   revealshop-autocomplete: "revealshop"
   # Messages shown when running /finditem hideshop and /finditem revealshop
@@ -49,56 +43,48 @@ find-item-command:
   shop-already-hidden-message: "&cThis shop is already hidden!"
   shop-already-public-message: "&cThis shop is already public!"
   invalid-shop-block-message: "&cThe block you are looking at is not a shop!"
-  # Added this config option to temporarily remove hideshop/revealshop sub-commands (Issue #5)
-  # Set it to 'true' if you want to remove those sub-commands
+  hiding-shop-owner-invalid-message: "&cThat shop is not yours!"
+  # Set to 'true' to remove the hideshop/revealshop sub-commands entirely
   remove-hideshop-revealshop-subcommands: false
-  # If below option is set to 'true', it will remove the 'finditem TO_BUY/TO_SELL *' command
+  # Set to 'true' to remove the '/finditem TO_BUY *' and '/finditem TO_SELL *' (browse-all) sub-commands
   disable-search-all-shops: false
-
 
 # Shop sorting methods:
 # 1 - Random
-# 2 - Based on prices (lower to higher)
-# 3 - Based on stocks (higher to lower)
-# Enter your choice of method below
+# 2 - Based on price (lower to higher)
+# 3 - Based on stock (higher to lower)
 shop-sorting-method: 2
 
-# Set it to true to search shops on loaded chunks only.
-# When set to false, it searches through all shops regardless
-# of them being on loaded chunks or not.
-# If a shop is present in chunk which is currently unloaded,
-# it loads the chunk to search for items in containers.
+# Set to true to only search shops in currently loaded chunks (lighter on the server).
+# Set to false to search every shop regardless of chunk state; unloaded chunks
+# containing a shop will be loaded briefly to check it.
 search-loaded-shops-only: false
 
 shop-search-gui-title: "&l» &rShops"
 
-# -> Choose which plugin to use to fetch nearest warp/region
-# -> Based on your choice, '{NEAREST_WARP}' in the shop lore will be replaced accordingly
-# -> Ignore this setting if you don't use that placeholder in lore
-# Possible values:
-# 1 - Essential Warp (EssentialsX 2.18.0 and above: https://www.spigotmc.org/resources/9089/)
-# 2 - PlayerWarps (PlayerWarps v6.8.2 and above: https://www.spigotmc.org/resources/66692/)
-# 3 - WorldGuard Region (WorldGuard 7.0.5 and above: https://dev.bukkit.org/projects/worldguard/)
+# Which plugin to use for the '{NEAREST_WARP}' lore placeholder below.
+# Ignore this if you don't use that placeholder.
+# 1 - EssentialsX Warps
+# 2 - PlayerWarps
+# 3 - WorldGuard Region
+# 4 - Residence
 nearest-warp-mode: 1
 
-# Shop Search GUI Item Lore
-# Placeholders for shop-item-lore:
-# {ITEM_PRICE}          -> Item price in shop
-# {SHOP_STOCK}          -> Remaining stock in shop
-# {SHOP_OWNER}          -> Owner of shop
-# {SHOP_LOC}            -> Shop coordinates
-# {SHOP_WORLD}          -> Name of the world the shop is in
-# {NEAREST_WARP}        -> Warp/Region nearest to shop
-# {SHOP_VISITS}         -> Total Player visits to shop
-# -> To show nearest warp/region, configure 'nearest-warp-mode' first.
-#    If plugin selected is not installed/enabled, it ignores the line containing {NEAREST_WARP}
-# -> Please don't put more than one placeholder in a single lore line
-# -> If you don't want to show the below lore for any item,
-#    set the below field as shop-gui-item-lore: []
+# Shop Search GUI item lore. Available placeholders:
+# {ITEM_PRICE}       -> Item price in shop
+# {ITEM_STACK_SIZE}  -> How many items are sold/bought per transaction
+# {SHOP_STOCK}       -> Remaining stock/space in shop
+# {SHOP_OWNER}       -> Owner of shop
+# {SHOP_LOC}         -> Shop coordinates
+# {SHOP_WORLD}       -> Name of the world the shop is in
+# {NEAREST_WARP}     -> Nearest warp/region, based on 'nearest-warp-mode' above
+# {SHOP_VISITS}      -> Total player visits to shop
+# Only one placeholder per lore line is supported.
+# Set this to 'shop-gui-item-lore: []' to hide the lore entirely.
 shop-gui-item-lore:
   - ""
-  - "&fPrice: &a${ITEM_PRICE}"
-  - "&fStock: &7{SHOP_STOCK}"
+  - "&fPrice: &a${ITEM_PRICE} per {ITEM_STACK_SIZE} item(s)"
+  - "&fStock/Space: &7{SHOP_STOCK}"
   - "&fOwner: &7{SHOP_OWNER}"
   - "&fLocation: &7{SHOP_LOC}"
   - "&fWorld: &7{SHOP_WORLD}"
@@ -106,74 +92,120 @@ shop-gui-item-lore:
   - "&fShop Visits: &7{SHOP_VISITS}"
   - ""
 
-# Choose how the player is teleported to the shop when they click on the shop icon in search GUI
-# If you want to disable shop teleportation completely,
-# change both 'tp-player-directly-to-shop' and 'tp-player-to-nearest-warp' to false
+# What happens when a player clicks a shop in the search GUI.
+# To disable teleportation entirely, set both 'tp-player-directly-to-shop'
+# and 'tp-player-to-nearest-warp' to false.
 player-shop-teleportation:
   direct-shop-tp-mode:
-    # The player will be teleported directly to the shop
-    # (Players require finditem.shoptp permission node)
-    # When set to false OR if players don't have permission,
-    # 'click-to-teleport-message' will not be shown in the lore
+    # Teleport the player straight to the shop.
+    # Requires the 'finditem.shoptp' permission (or 'finditem.shoptp.own' for their own shop).
     tp-player-directly-to-shop: true
-    click-to-teleport-message: '&6&lClick to teleport to the shop!'
-    shop-tp-no-permission-message: '&cYou don''t have permission to teleport to shop!'
-    unsafe-shop-area-message: '&cThe area around the shop is unsafe!'
-    # When player clicks on a shop, how long to wait before teleporting to the shop (in seconds)
+    click-to-teleport-message: "&6&lClick to teleport to the shop!"
+    shop-tp-no-permission-message: "&cYou don't have permission to teleport to shop!"
+    # Shown if teleporting the player would land them somewhere unsafe (lava, void, etc.)
+    unsafe-shop-area-message: "&cThe area around the shop is unsafe!"
+    # Delay (in seconds) between clicking and being teleported. 0 = instant.
+    # Bypassable with the 'finditem.shoptp-delay.bypass' permission.
     tp-delay-in-seconds: 0
-    # Message to show a player when they have clicked on a shop in GUI (Shown only if there is a non-zero TP delay)
-    # Set as '' if you do not want to show any message to player
-    # {DELAY} will be automatically replaced with value set in 'tp-delay-in-seconds'
+    # Shown while waiting out the delay above. {DELAY} is replaced automatically. Set to "" to hide it.
     tp-delay-message: "&6You will be teleported in &c{DELAY} &6seconds..."
-    # Players require 'finditem.shoptp.own' permission to teleport to their own shop.
-    # If no permission, below message will be shown.
     tp-to-own-shop-no-permission-message: "&cYou cannot teleport to your own shop!"
   nearest-warp-tp-mode:
-    # The player will be teleported to the nearest warp as if they ran the warp command
-    # Only works with EssentialsX Warps or PlayerWarps (configurable using 'nearest-warp-mode' in this config)
+    # Teleport the player to the nearest warp instead of the shop itself
+    # (uses whichever plugin is set in 'nearest-warp-mode' above).
     tp-player-to-nearest-warp: false
+    # If the nearest warp is locked, don't teleport the player there
+    do-not-tp-if-warp-locked: true
+    # Only consider warps owned by the searching player (PlayerWarps only)
+    only-show-player-owned-warps: true
+    # Include Residence subzones when looking up the nearest residence
+    use-residence-subzones: false
+    no-warp-near-shop-error-message: "&cNo warp near this shop"
+    no-wg-region-near-shop-error-message: "&cNo WG Region near this shop"
+    no-residence-near-shop-error-message: "&cNo residence near this shop"
+  custom-commands:
+    # Run your own console commands instead of (or alongside) teleporting, e.g. to hook into
+    # a different warp/teleport plugin. Runs when a player clicks a shop in the search GUI.
+    run-custom-commands: false
+    # Available placeholders: {PLAYER_NAME}, {SHOP_LOC_X}, {SHOP_LOC_Y}, {SHOP_LOC_Z}, {SHOP_WORLD}
+    commands-list:
+      - tp {PLAYER_NAME} {SHOP_LOC_X} {SHOP_LOC_Y} {SHOP_LOC_Z}
+      - eco give {PLAYER_NAME} 1000000
 
-shop-gui-back-button-material: "RED_CONCRETE"
-shop-gui-back-button-text: "&7&l« &cBack"
-shop-gui-next-button-material: "GREEN_CONCRETE"
-shop-gui-next-button-text: "&aNext &7&l»"
-shop-gui-filler-item: "GRAY_STAINED_GLASS_PANE"
-shop-gui-close-button-material: "BARRIER"
-shop-gui-close-button-text: "&fClose Search"
-shop-gui-goto-first-page-button-material: ""
-shop-gui-goto-first-page-button-text: "&7&l« &cGo to First Page"
-shop-gui-goto-last-page-button-material: ""
-shop-gui-goto-last-page-button-text: "&aGo to Last Page &7&l»"
+# GUI appearance. Material names must match a valid Bukkit Material enum value.
+shop-gui:
+  back-button-material: "RED_CONCRETE"
+  back-button-text: "&7&l« &cBack"
+  next-button-material: "GREEN_CONCRETE"
+  next-button-text: "&aNext &7&l»"
+  filler-item: "GRAY_STAINED_GLASS_PANE"
+  close-button-material: "BARRIER"
+  close-button-text: "&fClose Search"
+  # Leave as "" to use the default vanilla page-turn arrows for first/last page
+  goto-first-page-button-material: ""
+  goto-first-page-button-text: "&7&l« &cGo to First Page"
+  goto-last-page-button-material: ""
+  goto-last-page-button-text: "&aGo to Last Page &7&l»"
+  shop-navigation:
+    first-page-alert-message: "&cYou are already on first page!"
+    last-page-alert-message: "&cYou are already on last page!"
+  # Optional custom model data for the buttons above, if you use a resource pack.
+  # Leave as "" for none.
+  custom-model-data:
+    back-button-custom-model-data: ""
+    next-button-custom-model-data: ""
+    close-button-custom-model-data: ""
+    goto-first-page-button-custom-model-data: ""
+    goto-last-page-button-custom-model-data: ""
+    filler-item-custom-model-data: ""
+  # Shortens large prices in the lore, e.g. $10,210,100 becomes $10.21M
+  use-shorter-currency-format: true
 
-# Enter Item Custom Model Data below, if available, within quotes
-# or leave as "" if not available
-shop-gui-back-button-custom-model-data: ""
-shop-gui-next-button-custom-model-data: ""
-shop-gui-close-button-custom-model-data: ""
-shop-gui-goto-first-page-button-custom-model-data: ""
-shop-gui-goto-last-page-button-custom-model-data: ""
-
-# Alert shown when player is already on first/last page and clicks back/next button
-shop-navigation-first-page-alert-message: "&cYou are already on first page!"
-shop-navigation-last-page-alert-message: "&cYou are already on last page!"
-
-# Specify (in minutes) how long the plugin will wait before incrementing the player
-# shop visit when teleporting to it from Search GUI
+# How long (in minutes) the plugin waits before counting another visit to the same shop
+# by the same player, when using the {SHOP_VISITS} lore placeholder. No decimals.
 shop-player-visit-cooldown-in-minutes: 5
 
-# Ignore empty chests from search result
+# Exclude empty/out-of-stock shops from search results
 ignore-empty-chests: true
 
-# When fetching shops, the below worlds will be ignored
+bentobox:
+  # Exclude shops on locked BentoBox islands from search results
+  ignore-locked-island-shops: true
+
+# Shops in these worlds are always excluded from search results
 blacklisted-worlds:
   - "world_number_1"
   - "world_number_2"
 
-# Enabling this will spam your console with logs from the plugin
-# Set this to true only for debugging purposes
-# If set to false, some error messages can still get through if they require immediate attention
+# These materials can never be searched for, regardless of whether a shop sells/buys them.
+# Useful for keeping things like command blocks out of search results entirely.
+blacklisted-materials:
+  - "BARRIER"
+  - "STRUCTURE_BLOCK"
+  - "COMMAND_BLOCK"
+  - "CHAIN_COMMAND_BLOCK"
+  - "REPEATING_COMMAND_BLOCK"
+  - "COMMAND_BLOCK_MINECART"
+  - "JIGSAW"
+  - "DEBUG_STICK"
+  - "LIGHT"
+  - "STRUCTURE_VOID"
+
+# Hide shops further than this many blocks from the searching player (same world only,
+# cross-world shops are always included). Set to 0 to disable (no distance limit).
+shop-search-max-distance: 0
+
+# Suppress the in-chat "a new version is available" message. The console log still shows it.
+suppress-update-notifications: false
+
+# Enabling this will spam your console with logs from the plugin.
+# Set to true only when you're actively debugging an issue.
+# You can also toggle this in game with '/finditemadmin debug-mode {enable | disable}'
+# without touching this file.
 debug-mode: false
 
-# Do not change the below value
-config-version: 14
+# Managed by the plugin, don't change this by hand.
+config-version: 22
 ```
+
+Any config option you don't set (or that's added in a future update) gets backfilled with its default value automatically the next time the server starts, so upgrading the plugin won't wipe out your existing settings.
